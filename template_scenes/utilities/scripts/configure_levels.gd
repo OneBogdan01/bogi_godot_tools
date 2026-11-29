@@ -16,14 +16,14 @@ func load_next_level() -> void:
 
 
 func _ready() -> void:
-	var dir_access := DirAccess.open(path_to_levels)
-	if dir_access:
-		dir_access.list_dir_begin()
-		var file_name = dir_access.get_next()
-		while file_name != "":
-			if dir_access.current_is_dir() == false:
-				_levels_file_names.push_back(path_to_levels + file_name)
-				print("Level found at path %s " % path_to_levels + file_name)
-			file_name = dir_access.get_next()
-	else:
-		push_error("An error occurred when trying to access the path.")
+	# ResourceLoader.list_directory() also works in exported builds, where
+	# DirAccess would list "main.tscn.remap" instead of "main.tscn".
+	var file_names := ResourceLoader.list_directory(path_to_levels)
+	if file_names.is_empty():
+		push_error("No levels found at %s" % path_to_levels)
+	for file_name in file_names:
+		if file_name.ends_with(".tscn"):
+			# path_join adds the "/" when path_to_levels has no trailing slash.
+			var level_path := path_to_levels.path_join(file_name)
+			_levels_file_names.push_back(level_path)
+			print("Level found at path %s" % level_path)

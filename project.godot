@@ -26,10 +26,7 @@ buses/default_bus_layout="uid://chclo65aw2gn8"
 
 Screenshot="*uid://di8fvhynwhxf"
 FpsCounter="*uid://dq0guuqmhmbhe"
-AppConfig="*uid://cjke6crjg14a0"
 SceneLoader="*res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
-ProjectMusicController="*uid://r5t485lr3p7t"
-ProjectUISoundController="*uid://cc37235kj4384"
 MusicController="*res://globals/music_controller/music_controller.tscn"
 UISoundController="*res://globals/ui_sound_controller/ui_sound_controller.tscn"
 
@@ -54,7 +51,7 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/maaacks_menus_template/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
+enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/maaacks_menus_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
 
 [filesystem]
 
@@ -90,7 +87,6 @@ copy_path="res://menu_template/assets/"
 [maaacks_menus_template]
 
 disable_install_audio_busses=true
-disable_update_check=false
 disable_install_wizard=true
 copy_path="res://menu_template/"
 main_menu_scene_path="res://menu_template/scenes/menus/main_menu/main_menu_with_animations.tscn"
@@ -129,7 +125,3 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-
-[steam]
-
-settings/enable_debug=true
