@@ -10,6 +10,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func screenshot():
+	if not OS.has_feature("editor"):
+		return
 	var file_path = SCREENSHOT_SAVE_PATH % screenshot_num
 	while FileAccess.file_exists(file_path):
 		screenshot_num += 1
