@@ -1,16 +1,15 @@
-![Package Icon](/addons/maaacks_menus_template/media/menus-icon-black-transparent-256x256.png)  
+![Package Icon](/media/menus-icon-black-transparent-256x256.png)  
 
 # Godot Menus Template
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/Maaack/Godot-Menus-Template)
 ![GitHub Release Date](https://img.shields.io/github/release-date/Maaack/Godot-Menus-Template)
 [![Discord members](https://img.shields.io/discord/772191827570720798.svg?label=&logo=discord&logoColor=ffffff)](https://discord.gg/AyZrJh5AMp)  
 
-This template has a main menu, options menus, credits, and a scene loader.
+This template has a main menu, options menus, pause menu, credits, and scene loader.  
 
-For *Godot 4.7* (4.3+ compatible)
+For *Godot 4.7* (4.4+ compatible)
 
 [Example on itch.io](https://maaack.itch.io/godot-game-template) of *[Maaack's Game Template](https://github.com/Maaack/Godot-Game-Template)*, which includes additional features.
-
 
 ## Objective
 
@@ -18,9 +17,28 @@ Setup menus and accessibility features in about 15 minutes.
 
 The template can be the start of a new project, or plug into an existing one. It is game agnostic (2D or 3D) and can work with multiple target resolutions, up to 4k and down to 640x360. It's meant to cover the needs for a typical game jam, while remaining scalable and extensible enough to support commercial games.
 
-### Minimal
+This template was originally made for Godot Wild Jam, and shares a no AI/LLM-gen policy. Please open an [issue](https://github.com/Maaack/Godot-Menus-Template/issues) if there is a violation.  
 
-Users that want a minimal set of features can try *[Maaack's Minimal Game Template](https://github.com/Maaack/Godot-Minimal-Game-Template)* or other options from the [plugin suite](/addons/maaacks_menus_template/docs/PluginSuite.md).  
+## Choosing A Template
+
+The *Game Template* is the original fully featured template. The *Minimal Game Template* is intended for devs new to Godot or those who find the full *Game Template* excessive. The *Menus Template* is for devs experienced with Godot who already have a game scene, only want menus, and can follow documentation for integrating them together.
+
+| Features | Game Template  ([link](https://github.com/Maaack/Godot-Game-Template)) | Minimal Game Template  ([link](https://github.com/Maaack/Godot-Minimal-Game-Template)) | Menus Template ([link](https://github.com/Maaack/Godot-Menus-Template)) |
+| :-------:  | :-------: | :-------: | :-------: |
+| Main Menu | :green_circle: | :green_circle: | :green_circle: |
+| [Options Menus](https://github.com/Maaack/Godot-Options-Menus) | :green_circle: | :green_circle: | :green_circle: |
+| [Credits Scene](https://github.com/Maaack/Godot-Credits-Scene) | :green_circle: | :large_blue_diamond: | :green_circle: |
+| Game Scene | :green_circle: | :large_blue_diamond: | :x: |
+| Level Manager | :green_circle: | :green_circle: | :x: |
+| Game Auto-Save | :green_circle: | :x: | :x: |
+| [Scene Loader](https://github.com/Maaack/Godot-Scene-Loader) | :green_circle: | :purple_square: | :purple_square: |
+| [Music Controller](https://github.com/Maaack/Godot-Music-Controller) | :green_circle: | :purple_square: | :purple_square: |
+| [UI Sound Controller](https://github.com/Maaack/Godot-UI-Sound-Controller) | :green_circle: | :purple_square: | :purple_square: |
+| [Plugin Updater](https://github.com/Maaack/Godot-Plugin-Updater) | :green_circle: | :green_circle: | :green_circle: |
+
+**Key: :green_circle: Included, :large_blue_diamond: Simplified, :purple_square: Available Separately, :x: Not Available**  
+
+More options are available from the [plugin suite](/docs/PluginSuite.md).  
 
 ## Installation
 
@@ -35,7 +53,7 @@ While in the *Godot Project Manager*:
 4.  Click to **Download**.
 5.  Give the project a new name and destination.
 6.  Click to **Install & Edit**.
-7.  Continue with the [Basic Setup](/addons/maaacks_menus_template/docs/BasicSetup.md).
+7.  Continue with the [Basic Setup](/docs/BasicSetup.md).
 
 ### Existing Project
 While editing a project in *Godot*:
@@ -44,59 +62,68 @@ While editing a project in *Godot*:
 2.  Search for "Maaack's Menus Template Addon".
 3.  Click on the result to open the plugin details.
 4.  Click to **Download**.
-5.  Check that contents are getting installed to `addons/` and there are no conflicts.
+5.  Check that contents are getting installed to `addons/` and if there are any conflicts.  
+Conflicts that are safe to ignore:
+    -  `addons/plugin_updater/`
+    -  `addons/clean_copy_examples/`
+    -  `addons/maaacks_scene_loader/`
+    -  `addons/maaacks_music_controller/`
+    -  `addons/maaacks_ui_sound_controller/`
 6.  Click to **Install**.
 7.  Reload the project (you may see errors before you do this).
-8.  Enable the plugin from the **Project > Project Settings > Plugins** tab.  
-	1.  If it's enabled for the first time, the setup wizard will start.  
-    2.  Close the window behind it and complete the setup wizard.  
-9.  Continue with the [Basic Setup](/addons/maaacks_menus_template/docs/BasicSetup.md).
+8.  Enable the plugin(s) from the **Project > Project Settings > Plugins** tab.  
+    1.  Optionally, enable the following:
+        -  *Plugin Updater*
+        -  *Maaack's Scene Loader*
+        -  *Maaack's Music Controller*
+        -  *Maaack's UI Sound Controller*
+    2.  Enable *Maaack's Menus Template*.
+    3.  If it's enabled for the first time, the setup wizard will start.  
+        Close the window behind it and complete the setup wizard.  
+9.  Continue with the [Basic Setup](/docs/BasicSetup.md).
 
 ## Usage
 
-[Basic Setup](/addons/maaacks_menus_template/docs/BasicSetup.md) is done through the setup wizard at **Project > Tools > Run Maaack's Menus Template Setup...**.  
+[Basic Setup](/docs/BasicSetup.md) is done through the setup wizard at **Project > Tools > Run Maaack's Menus Template Setup...**.  
 
 As part of setup, example scenes are copied out of `/addons/` into a desired folder (project root by default). These can be edited to fit requirements.
 
 ### More Documentation
 
-[Feature List](/addons/maaacks_menus_template/docs/FeatureList.md)  
-[Main Menu Setup](/addons/maaacks_menus_template/docs/MainMenuSetup.md)  
-[Options Menu Setup](/addons/maaacks_menus_template/docs/OptionsMenuSetup.md)  
-[Game Scene Setup](/addons/maaacks_menus_template/docs/GameSceneSetup.md)  
-[Updating Credits](/addons/maaacks_menus_template/docs/UpdatingCredits.md)  
-[Blending Music](/addons/maaacks_menus_template/docs/BlendingMusic.md)  
-[Adding UI Sound Effects](/addons/maaacks_menus_template/docs/AddingUISFX.md)  
-[Loading Scenes](/addons/maaacks_menus_template/docs/LoadingScenes.md)  
-[Input Icon Mapping](/addons/maaacks_menus_template/docs/InputIconMapping.md)  
-[Joypad Inputs](/addons/maaacks_menus_template/docs/JoypadInputs.md)  
-[How Parts Work](/addons/maaacks_menus_template/docs/HowPartsWork.md)  
-[Moving Files](/addons/maaacks_menus_template/docs/MovingFiles.md)  
-[Automatic Updating](/addons/maaacks_menus_template/docs/AutomaticUpdating.md)  
+[Feature List](/docs/FeatureList.md)  
+[Main Menu Setup](/docs/MainMenuSetup.md)  
+[Options Menu Setup](/docs/OptionsMenuSetup.md)  
+[Game Scene Setup](/docs/GameSceneSetup.md)  
+[Updating Credits](/docs/UpdatingCredits.md)  
+[Input Remapping Menus](/docs/InputRemappingMenus.md)  
+[Input Icon Mapping](/docs/InputIconMapping.md)  
+[Joypad Inputs](/docs/JoypadInputs.md)  
+[How Parts Work](/docs/HowPartsWork.md)  
+[Moving Files](/docs/MovingFiles.md)  
+[Automatic Updating](/docs/AutomaticUpdating.md)  
 
 ## Media
 
 ### Videos
 
 [![Quick Intro Video](https://img.youtube.com/vi/U9CB3vKINVw/hqdefault.jpg)](https://youtu.be/U9CB3vKINVw)  
-[More Videos](/addons/maaacks_menus_template/docs/Videos.md)
+[More Videos](/docs/Videos.md)
 
 ### Screenshots
 
-![Main Menu](/addons/maaacks_menus_template/media/screenshot-6-main-menu-5.png)  
-![Key Rebinding](/addons/maaacks_menus_template/media/screenshot-6-input-list-8.png)  
-![Audio Controls](/addons/maaacks_menus_template/media/screenshot-6-audio-options-2.png)  
-[More Screenshots](/addons/maaacks_menus_template/docs/Screenshots.md)  
+![Main Menu](/media/screenshot-6-main-menu-5.png)  
+![Key Rebinding](/media/screenshot-6-input-list-8.png)  
+![Audio Controls](/media/screenshot-6-audio-options-2.png)  
+[More Screenshots](/docs/Screenshots.md)  
 
 ## Featured Games
 
-| HeartFix Express | Baking Godium | Rent Seek Kill |  
+| Crumbling Castle | Dungeon Bodega Simulator | Lucky Break |  
 | :-------:| :-------: | :-------: |
-| ![HeartFix Express](/addons/maaacks_menus_template/media/thumbnail-game-heartfix-express.png) | ![Baking Godium](/addons/maaacks_menus_template/media/thumbnail-game-baking-godium.png) | ![Rent-Seek-Kill](/addons/maaacks_menus_template/media/thumbnail-game-rent-seek-kill.png) |
-|  [Find on Steam](https://store.steampowered.com/app/3983290/HeartFix_Express_Demo/)  | [Play on itch.io](https://maaack.itch.io/baking-godium) | [Play on itch.io](https://xandruher.itch.io/rent-seek-kill)  |
+| ![Crumbling Castle](/media/thumbnail-game-crumbling-castle.png) | ![Dungeon Bodega Simulator](/media/thumbnail-game-dungeon-bodega-simulator.png) | ![Lucky Break](/media/thumbnail-game-lucky-break.png) |
+| [Play on itch.io](https://maaack.itch.io/crumbling-castle) |  [Play on Steam](https://store.steampowered.com/app/3458180/Dungeon_Bodega_Simulator/)  | [Play on Steam](https://store.steampowered.com/app/4155880/Lucky_Break/)  |
 
-
-[All Shared Games](/addons/maaacks_menus_template/docs/GamesMade.md)  
+[All Shared Games](/docs/GamesMade.md)  
 
 
 ## Community

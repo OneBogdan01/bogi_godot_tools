@@ -10,8 +10,8 @@ func pause() -> void:
 		return
 
 	pause_menu.show()
-	if pause_menu is CanvasLayer:
-		await pause_menu.visibility_changed
+	if pause_menu.has_signal(&"closed"):
+		await pause_menu.closed
 	else:
 		await pause_menu.hidden
 

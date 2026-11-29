@@ -9,8 +9,8 @@ func game_over() -> void:
 		return
 
 	game_over_menu.show()
-	if game_over_menu is CanvasLayer:
-		await game_over_menu.visibility_changed
+	if game_over_menu.has_signal(&"closed"):
+		await game_over_menu.closed
 	else:
 		await game_over_menu.hidden
 

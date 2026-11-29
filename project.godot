@@ -26,10 +26,14 @@ buses/default_bus_layout="uid://chclo65aw2gn8"
 
 Screenshot="*uid://di8fvhynwhxf"
 FpsCounter="*uid://dq0guuqmhmbhe"
-AppConfig="*uid://cjke6crjg14a0"
-SceneLoader="*uid://cbwmrnp0af35y"
-ProjectMusicController="*uid://r5t485lr3p7t"
-ProjectUISoundController="*uid://cc37235kj4384"
+SceneLoader="*res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
+MusicController="*res://globals/music_controller/music_controller.tscn"
+UISoundController="*res://globals/ui_sound_controller/ui_sound_controller.tscn"
+
+[clean_copy_examples]
+
+examples_paths=Array[String](["res://addons/maaacks_menus_template/examples/", "res://addons/maaacks_scene_loader/examples/"])
+copy_path="res://menu_template/"
 
 [debug]
 
@@ -47,7 +51,7 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/godotsteam/plugin.cfg", "res://addons/maaacks_menus_template/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
+enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/godotsteam/plugin.cfg", "res://addons/maaacks_menus_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
 
 [filesystem]
 
@@ -72,7 +76,7 @@ move_up={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://addons/maaacks_menus_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.fr.translation")
+locale/translations=PackedStringArray("res://addons/maaacks_menus_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.fr.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.zh_CN.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.zh_TW.translation")
 
 [maaacks_credits_scene]
 
@@ -83,9 +87,23 @@ copy_path="res://menu_template/assets/"
 [maaacks_menus_template]
 
 disable_install_audio_busses=true
-disable_update_check=false
 disable_install_wizard=true
 copy_path="res://menu_template/"
+main_menu_scene_path="res://menu_template/scenes/menus/main_menu/main_menu_with_animations.tscn"
+game_scene_path="res://template_scenes/levels/main.tscn"
+ending_scene_path="res://menu_template/scenes/end_credits/end_credits.tscn"
+
+[maaacks_music_controller]
+
+disable_install_audio_busses=true
+
+[maaacks_scene_loader]
+
+loading_scene_path="res://menu_template/scenes/loading_screens/loading_screen_with_shader_caching.tscn"
+
+[maaacks_ui_sound_controller]
+
+disable_install_audio_busses=true
 
 [physics]
 
@@ -94,6 +112,10 @@ copy_path="res://menu_template/"
 [plugin_updater]
 
 plugins={
+"res://addons/maaacks_menus_template/": "https://github.com/Maaack/Godot-Menus-Template",
+"res://addons/maaacks_music_controller/": "https://github.com/Maaack/Godot-Music-Controller",
+"res://addons/maaacks_scene_loader/": "https://github.com/Maaack/Godot-Scene-Loader",
+"res://addons/maaacks_ui_sound_controller/": "https://github.com/Maaack/Godot-UI-Sound-Controller",
 "res://addons/plugin_updater/": "https://github.com/Maaack/Godot-Plugin-Updater"
 }
 

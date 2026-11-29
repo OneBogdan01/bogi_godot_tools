@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://b747uqjmd2cua"]
 
-[ext_resource type="PackedScene" uid="uid://cyy4kiiodbqhc" path="res://menu_template/scenes/credits/scrolling_credits.tscn" id="1_jkuso"]
-[ext_resource type="Script" uid="uid://cbgqyclkhidq" path="res://menu_template/scenes/end_credits/end_credits.gd" id="2_gvuy7"]
-[ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_menus_template/base/nodes/music_players/background_music_player.tscn" id="3_swmvv"]
-[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/nodes/utilities/capture_focus.gd" id="4_bxdb8"]
+[ext_resource type="PackedScene" uid="uid://cyy4kiiodbqhc" path="res://menu_template/scenes/credits/scrolling_credits.tscn" id="1_885d8"]
+[ext_resource type="Script" uid="uid://cbgqyclkhidq" path="res://menu_template/scenes/end_credits/end_credits.gd" id="2_6pwj4"]
+[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/nodes/utilities/capture_focus.gd" id="3_aoilo"]
 
-[node name="EndCredits" unique_id=613298766 instance=ExtResource("1_jkuso")]
-script = ExtResource("2_gvuy7")
+[node name="EndCredits" unique_id=613298766 instance=ExtResource("1_885d8")]
+script = ExtResource("2_6pwj4")
 main_menu_scene_path = ""
 force_mouse_mode_visible = false
 
-[node name="BackgroundMusicPlayer" parent="." index="0" unique_id=1411252862 instance=ExtResource("3_swmvv")]
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." index="0" unique_id=1411252862]
+process_mode = 3
+autoplay = true
+bus = &"Music"
 
 [node name="BackgroundColor" type="ColorRect" parent="." index="1" unique_id=813188635]
 layout_mode = 1
@@ -92,7 +94,8 @@ custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
-script = ExtResource("4_bxdb8")
+script = ExtResource("3_aoilo")
+reverse_search = true
 
 [node name="ExitButton" type="Button" parent="CenterContainer/EndMessagePanel/VBoxContainer/CenterContainer/HBoxContainer" index="0" unique_id=1382070624]
 unique_name_in_owner = true

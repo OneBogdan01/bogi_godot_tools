@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://dlrtpunufq30p" path="res://template_scenes/utilities/scripts/configure_levels.gd" id="1_l31kb"]
 [ext_resource type="Script" uid="uid://cvhy1a4y2g1p1" path="res://template_scenes/utilities/scripts/pause_menu_controller.gd" id="1_segd2"]
 [ext_resource type="Script" uid="uid://n5r7182uw8ar" path="res://menu_template/scenes/windows/game_over_controller.gd" id="2_lppf2"]
-[ext_resource type="PackedScene" uid="uid://ccmxpdt2ymguc" path="res://menu_template/scenes/windows/pause_menu_layer.tscn" id="2_mbbrh"]
-[ext_resource type="PackedScene" uid="uid://bxf8qo5a7e5o" path="res://menu_template/scenes/windows/game_over_layer.tscn" id="3_8tdjt"]
+[ext_resource type="PackedScene" uid="uid://m5502l7reri6" path="res://menu_template/scenes/windows/pause_menu.tscn" id="2_mbbrh"]
+[ext_resource type="PackedScene" uid="uid://bxf8qo5a7e5o" path="res://menu_template/scenes/windows/game_over_menu.tscn" id="3_8tdjt"]
 
 [node name="Main" type="Node" unique_id=629126178]
 script = ExtResource("1_l31kb")
