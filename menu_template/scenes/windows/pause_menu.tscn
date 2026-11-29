@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://m5502l7reri6"]
 
-[ext_resource type="PackedScene" uid="uid://6gdbfi0172ji" path="res://addons/maaacks_menus_template/base/nodes/windows/overlaid_window.tscn" id="1_gii8a"]
-[ext_resource type="Script" uid="uid://14tm0658nwk3" path="res://menu_template/scenes/windows/pause_menu.gd" id="2_rjj37"]
-[ext_resource type="PackedScene" uid="uid://bho53e4mwrb1u" path="res://menu_template/scenes/windows/pause_menu_options_window.tscn" id="3_bg0u3"]
-[ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_overlaid_window.tscn" id="4_fyt6p"]
+[ext_resource type="PackedScene" uid="uid://6gdbfi0172ji" path="res://addons/maaacks_menus_template/base/nodes/windows/popup_window_panel.tscn" id="1_gm3uv"]
+[ext_resource type="Script" uid="uid://14tm0658nwk3" path="res://menu_template/scenes/windows/pause_menu.gd" id="2_0ln3r"]
+[ext_resource type="PackedScene" uid="uid://bho53e4mwrb1u" path="res://menu_template/scenes/windows/pause_menu_options_window.tscn" id="3_wiw3s"]
+[ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="4_e5wrg"]
 
-[node name="PauseMenu" unique_id=156357199 instance=ExtResource("1_gii8a")]
+[node name="PauseMenu" unique_id=156357199 instance=ExtResource("1_gm3uv")]
 process_mode = 3
 custom_minimum_size = Vector2(256, 312)
 offset_left = -128.0
@@ -14,13 +14,9 @@ offset_right = 128.0
 offset_bottom = 157.0
 size_flags_horizontal = 1
 size_flags_vertical = 1
-script = ExtResource("2_rjj37")
-options_menu_scene = ExtResource("3_bg0u3")
+script = ExtResource("2_0ln3r")
+options_menu_scene = ExtResource("3_wiw3s")
 main_menu_scene_path = ""
-restart_confirmation_node_path = NodePath("RestartConfirmation")
-main_menu_confirmation_node_path = NodePath("MainMenuConfirmation")
-exit_confirmation_node_path = NodePath("ExitConfirmation")
-menu_container_node_path = NodePath("..")
 pauses_game = true
 
 [node name="TitleLabel" parent="ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(1788474031) index="0" unique_id=1049966061]
@@ -54,14 +50,14 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Exit Game"
 
-[node name="RestartConfirmation" parent="." index="1" unique_id=1405814931 instance=ExtResource("4_fyt6p")]
+[node name="RestartConfirmation" parent="." index="1" unique_id=1405814931 instance=ExtResource("4_e5wrg")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 title = "Confirm Restart"
 text = "Restart the game?"
 
-[node name="MainMenuConfirmation" parent="." index="2" unique_id=1770307648 instance=ExtResource("4_fyt6p")]
+[node name="MainMenuConfirmation" parent="." index="2" unique_id=1770307648 instance=ExtResource("4_e5wrg")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(220, 0)
@@ -69,7 +65,7 @@ layout_mode = 2
 title = "Confirm Exit"
 text = "Exit to the main menu?"
 
-[node name="ExitConfirmation" parent="." index="3" unique_id=1587469343 instance=ExtResource("4_fyt6p")]
+[node name="ExitConfirmation" parent="." index="3" unique_id=1587469343 instance=ExtResource("4_e5wrg")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

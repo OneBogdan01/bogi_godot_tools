@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://sjton6pdfuv5" path="res://menu_template/scenes/menus/options_menu/game/game_options_menu.gd" id="1_dkfa2"]
 [ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/nodes/utilities/capture_focus.gd" id="2_bmq6s"]
 [ext_resource type="PackedScene" uid="uid://b6bl3n5mp3m1e" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/option_control/list_option_control.tscn" id="2_ruequ"]
-[ext_resource type="Script" uid="uid://bgthh72eu0du" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_overlaid_window.gd" id="4_bmq6s"]
+[ext_resource type="Script" uid="uid://bgthh72eu0du" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_popup_window_panel.gd" id="4_bmq6s"]
+[ext_resource type="PackedScene" uid="uid://djd1otv7t1bd8" path="res://addons/maaacks_menus_template/base/nodes/windows/popup_parent.tscn" id="5_popup"]
 
 [node name="Game" type="MarginContainer" unique_id=2066056515]
 anchors_preset = 15
@@ -52,7 +53,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("4_bmq6s")
-exclusive_background_color = Color(0, 0, 0, 0.5)
+parent_scene = ExtResource("5_popup")
 ui_cancel_closes = false
 
 [node name="ContentContainer" type="MarginContainer" parent="ReportBugWindow" unique_id=1755486830]
